@@ -113,7 +113,7 @@ const nam=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=(v,k=2)=>Number.isFinite(v)?v.toFixed(k).replace('.',','):'ni',sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>a.length?sum(a)/a.length:NaN,sd=a=>{const m=avg(a);return Math.sqrt(sum(a.map(x=>(x-m)**2))/(a.length-1))};
 const dd=s=>{const[a,b,c]=s.split('-');return`${+c}. ${+b}. ${a}`},day=s=>Date.UTC(...s.split('-').map((x,i)=>i==1?x-1:+x))/864e5,today=()=>{const t=new Date;return[t.getFullYear(),t.getMonth()+1,t.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
 const R=f=>+f.slice(1)/2,fn=f=>(f[0]=='f'?'':f[0]=='d'?'Field ':'Druga ')+f.slice(1)+' cm',AR=.303;
-const VER=4;let RAW=new Map;let AV=false,LO=false,base=[],over={},M=[],kid=null,cfg={bows:[{id:'novi',name:'Moj lok',from:'2000-01-01'}],goal:null},db=null,ready=false,S=[],lim=40,open=null;
+const VER=5;let RAW=new Map;let AV=false,LO=false,base=[],over={},M=[],kid=null,cfg={bows:[{id:'novi',name:'Moj lok',from:'2000-01-01'}],goal:null},db=null,ready=false,S=[],lim=40,open=null;
 let F={bow:'novi',dist:'18',per:'all'},W=null,Q=null;
 const col=b=>b=='stari'?'var(--stari)':b=='novi'?'var(--novi)':'var(--ink)',bn=b=>cfg.bows.find(x=>x.id==b)?.name||b;
 const pt=(r,f)=>{const p=Math.ceil(10-(r-AR)/(R(f)/10));return Math.max(0,Math.min(10,p))};
@@ -122,7 +122,7 @@ function prep(s){const a=[],r=R(s.face);let e=0;for(const q of s.ends.split(';')
  const sx=sd(g.map(z=>z.x)),sy=sd(g.map(z=>z.y));return{...s,a,g,n:a.length,q:avg(a.map(z=>z.q)),v:avg(a.map(z=>z.v)),mx,my,sx,sy,sig:Math.abs(mx)>2*sx/Math.sqrt(g.length),sigy:Math.abs(my)>2*sy/Math.sqrt(g.length)}}
 const cache=new Map;
 function build(){const m=new Map(base.map(s=>[s.id,s]));for(const[id,o]of Object.entries(over)){const b=m.get(id);if(o.deleted)m.delete(id);else if(b||o.ends)m.set(id,{...b,...o,id})}
- RAW=m;S=[...m.values()].map(s=>{const k=JSON.stringify([s.ends.length,s.ends,s.dist,s.face]),c=cache.get(s.id);let p=c?.k==k?c.p:prep(s);cache.set(s.id,{k,p});return{...p,...s}}).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.dist-b.dist)}
+ RAW=m;for(const s of m.values())if(s.bow&&!cfg.bows.some(b=>b.id==s.bow)){const f=[...m.values()].filter(x=>x.bow==s.bow).map(x=>x.date).sort()[0];cfg.bows.unshift({id:s.bow,name:s.bow=='stari'?'Stari lok':'Lok '+s.bow,from:f});const q=cfg.bows.find(b=>b.id=='novi'&&b.name=='Moj lok');if(q){q.name='Novi lok';q.from=[...m.values()].filter(x=>x.bow=='novi').map(x=>x.date).sort()[0]||q.from}}S=[...m.values()].map(s=>{const k=JSON.stringify([s.ends.length,s.ends,s.dist,s.face]),c=cache.get(s.id);let p=c?.k==k?c.p:prep(s);cache.set(s.id,{k,p});return{...p,...s}}).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.dist-b.dist)}
 const sel=()=>{let a=S.filter(s=>!s.skip&&(F.bow=='all'||s.bow==F.bow)&&(F.dist=='all'||s.dist==F.dist));if(F.per!='all'&&S.length){const z=day(S.at(-1).date)-F.per;a=a.filter(s=>day(s.date)>z)}return a};
 /* model Archery GB 2023 */
 const mod=(h,D,rad)=>{const s=5e-4*1.035**(h+6)*Math.exp(.00365*D)*D*100;let p=10;for(let i=1;i<=10;i++)p-=Math.exp(-(((i*rad/10+.465)/s)**2));return p},hcp=(v,D,rad)=>{let a=-20,b=150;for(let i=0;i<50;i++){const m=(a+b)/2;mod(m,D,rad)>v?a=m:b=m}return a};
@@ -425,6 +425,7 @@ $('q').oninput=$('sk').onchange=treningi;$('more').onclick=()=>{lim+=60;treningi
 const tip=$('tip');document.addEventListener('pointermove',mv);document.addEventListener('pointerdown',mv);function mv(e){const g=e.target.closest?.('[data-t]');tip.hidden=!g;if(g){tip.textContent=g.dataset.t;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+12))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-14)+'px'}}
 let wd=innerWidth;addEventListener('resize',()=>{if(innerWidth!=wd){wd=innerWidth;if(cur()!='vnos')show()}});
 async function start(d){try{P=JSON.parse(localStorage.getItem('parkur'));W=JSON.parse(localStorage.getItem('vnos2'));const l=JSON.parse(localStorage.getItem('vnos'));if(!W&&l?.shots?.length)W=old(l)}catch{}if(d?.F)F=d.F;if(d?.W)W=d.W;if(d?.P)P=d.P;self.claude?.hot?.snapshot?.(()=>({F,W,P,K:kv(),kid}));show();
+ try{const l=await fetch('loki.json');if(l.ok)cfg.bows=await l.json()}catch{}
  try{base=await(await fetch('treningi.json')).json()}catch{$('ht').textContent='Podatkov ni bilo mogoče naložiti'}fetch('analiza.html').then(r=>r.ok?r.text():Promise.reject()).then(t=>{$('ugotovitve').innerHTML=t}).catch(()=>{$('ugotovitve').innerHTML='<section><h1>Ugotovitve</h1><p>Besedila ni bilo mogoče naložiti.</p></section>'});LO=true;all();nastF();kopt();if(d?.K){for(const i of kids)if(d.K[i]!=null)$(i).value=d.K[i];kid=d.kid}$('st').textContent='Povezujem shrambo.';
  self.claude?.use?.('downloads')?.then(x=>{if(x){dl=x;$('exb').hidden=false}}).catch(()=>{});
  try{db=await self.claude?.use?.('db')??null}catch{}if(!db){$('st').textContent='Shramba ni na voljo, spremembe se ne bodo ohranile.';return}
