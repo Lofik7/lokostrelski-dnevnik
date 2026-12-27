@@ -1,9 +1,17 @@
 # Lokostrelski dnevnik
 
-Podpisane posodobitve aplikacije Lokostrelski dnevnik za Android.
+Aplikacija za vnos in analizo lokostrelskih treningov.
+
+## iPhone
+
+Mapa `docs` vsebuje različico, ki se iz Safarija doda na začetni zaslon: https://lofik7.github.io/lokostrelski-dnevnik/
+
+Podatki ostanejo v telefonu.
+
+## Android
 
 `posodobitev.lok` aplikacija prenese sama ob zagonu, preveri podpis in jo uporabi ob naslednjem odprtju. Datoteke ne spreminjaj ročno, ker podpis potem ni več veljaven.
 
-Datoteka vsebuje samo kodo uporabniškega vmesnika, brez rezultatov in dnevniških vpisov.
+Repozitorij vsebuje samo kodo aplikacije, brez rezultatov in dnevniških vpisov.
 
-Različica: 3
+Različica: 4
