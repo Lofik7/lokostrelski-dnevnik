@@ -17,3 +17,7 @@ Prenos: https://github.com/Lofik7/lokostrelski-dnevnik/raw/main/docs/prenos/Loko
 Repozitorij vsebuje samo kodo aplikacije, brez rezultatov in dnevniških vpisov.
 
 Različica: 6
+
+## Skupna tekma
+
+Rezultati udeležencev potujejo šifrirano (AES-GCM, ključ iz kode tekme) prek javnih brezplačnih posrednikov MQTT. Ti nimajo zagotovljene razpoložljivosti, zato je vsak rezultat vedno najprej shranjen na telefonu.
