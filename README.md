@@ -23,3 +23,5 @@ Različica: 6
 Rezultati udeležencev potujejo šifrirano (AES-GCM, ključ iz kode tekme) prek javnih brezplačnih posrednikov MQTT. Ti nimajo zagotovljene razpoložljivosti, zato je vsak rezultat vedno najprej shranjen na telefonu.
 
 Koda tekme je štirimestna zaradi hitrega vnosa, zato šifriranje ne varuje pred nekom, ki preizkuša vse kode. Uporabljajte vzdevke.
+
+V eni tekmi je največ 60 udeležencev. Ko je polna, se zaklene (od različice 17). Vsak udeleženec ob vstopu dobi zaporedno številko mesta, zato vsi telefoni izračunajo isti seznam.
