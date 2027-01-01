@@ -16,7 +16,7 @@ Prenos: https://github.com/Lofik7/lokostrelski-dnevnik/raw/main/docs/prenos/Loko
 
 Repozitorij vsebuje samo kodo aplikacije, brez rezultatov in dnevniških vpisov.
 
-Različica: 34
+Različica: 35
 
 ## Skupna tekma
 

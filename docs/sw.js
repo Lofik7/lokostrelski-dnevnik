@@ -1,4 +1,4 @@
-const C='lok-34-ef906a56',F=['./','index.html','treningi.json','analiza.html','manifest.webmanifest','archivo-latin-standard-normal.woff2','archivo-latin-ext-standard-normal.woff2','icon-180.png','icon-192.png','icon-512.png'];
+const C='lok-35-7de12960',F=['./','index.html','treningi.json','analiza.html','manifest.webmanifest','archivo-latin-standard-normal.woff2','archivo-latin-ext-standard-normal.woff2','icon-180.png','icon-192.png','icon-512.png'];
 addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting()))});
 addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('lok-')&&x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim()))});
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;e.respondWith(caches.open(C).then(async c=>await c.match(e.request,{ignoreSearch:true})||(e.request.mode=='navigate'?await c.match('index.html'):null)||fetch(e.request)))});
